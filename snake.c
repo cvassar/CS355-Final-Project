@@ -3,6 +3,7 @@
 #include <ncurses.h>
 #include <time.h>
 
+//Author: John Regalbuti for #define statements and variable definition
 #define WIDTH 20 //Sets the size of the playing area
 #define HEIGHT 20
 #define WIN_LENGTH (WIDTH + HEIGHT + 2) // Sets length needed to win
