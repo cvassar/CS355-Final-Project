@@ -83,7 +83,54 @@ void input(void) {  //handles keyboard input
         gameOver = 1;
     }
 }
-    
+void moveSnake(void) //moves snake checks collisions
+{
+int i;
+//Author John Regalbuti for Move Snake
+intnewX = snakeX[0]; //cords of snakes head
+intnewY = snakeY[0];
+
+int eating; //checks if food is eaten
+ if(direction == keyup) // if up decrease Y
+     new Y--;
+else if (direction == KEY_UP) // if up decrease Y
+    newY++;
+else if (direction == KEY_LEFT) //moving left decrease X
+    newX--;
+else if (direction == KEY_RIGHT) //moving right increase X
+    newX++;
+if (newX < 1 || newX > WIDTH || //check if snake has hit wall
+    newY < 1 || newY > HEIGHT)
+{
+gameOver=1; //if snake hits wall end game
+return;
+}
+}
+
+if (eating) //increase length by one if food is eaten
+    length++;
+for (i=length - 1; i > 0; i--) //moves body parts to previous parts location
+{
+snakeX[i] = snakeX[i-1];
+snakeY[i] = snakeY[i-1];
+}
+snakeX[0] = newX; //updates cords of snakes head
+snakeY[0] = newY;
+
+if (length >= WIN_LENGTH) //check if snake reached winning length
+{
+win = 1; //marks game as win
+gameOver=1; //stops game
+}
+else if (eating) //creates new food is previous eaten
+{
+placeFood();
+}
+}
+
+
+
+
 
 int main(){
 
