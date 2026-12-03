@@ -160,7 +160,7 @@ int main(){
     if (win == 1){
         mvprintw(HEIGHT + 6, 0, "You Win!");
     } else {
-        mvprint(HEIGHT + 6, 0, "Game Over!");
+        mvprintw(HEIGHT + 6, 0, "Game Over!");
     }
     
     mvprintw(HEIGHT + 7, 0, "Press any key to exit.");
