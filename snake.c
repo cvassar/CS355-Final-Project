@@ -93,7 +93,7 @@ void moveSnake(void) //moves snake checks collisions
     int eating; //checks if food is eaten
     if(direction == KEY_UP) {// if up decrease Y
          newY--;
-    }else if (direction == KEY_UP) { // if up decrease Y
+    }else if (direction == KEY_DOWN) { // if down increase Y
         newY++;
     }else if (direction == KEY_LEFT) { //moving left decrease X
         newX--;
@@ -104,7 +104,17 @@ void moveSnake(void) //moves snake checks collisions
         gameOver = 1; //if snake hits wall end game
         return;
     }
-    
+    eating = (newX == foodX && newY == foodY);
+
+    for (i = 0; i < length - 1 + eating; i++)
+    {
+    if (newX == snakeX[i] &&
+        newY == snakeY[i])
+    {
+        gameOver = 1;
+        return;
+    }
+    }
     if (eating) //increase length by one if food is eaten
         length++;
     
