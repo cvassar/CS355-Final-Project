@@ -85,56 +85,79 @@ void input(void) {  //handles keyboard input
 }
 void moveSnake(void) //moves snake checks collisions
 {
-int i;
-//Author John Regalbuti for Move Snake
-intnewX = snakeX[0]; //cords of snakes head
-intnewY = snakeY[0];
-
-int eating; //checks if food is eaten
- if(direction == keyup) // if up decrease Y
-     new Y--;
-else if (direction == KEY_UP) // if up decrease Y
-    newY++;
-else if (direction == KEY_LEFT) //moving left decrease X
-    newX--;
-else if (direction == KEY_RIGHT) //moving right increase X
-    newX++;
-if (newX < 1 || newX > WIDTH || //check if snake has hit wall
-    newY < 1 || newY > HEIGHT)
-{
-gameOver=1; //if snake hits wall end game
-return;
+    int i;
+    //Author John Regalbuti for Move Snake
+    int newX = snakeX[0]; //cords of snakes head
+    int newY = snakeY[0];
+    
+    int eating; //checks if food is eaten
+    if(direction == KEY_UP) {// if up decrease Y
+         newY--;
+    }else if (direction == KEY_UP) { // if up decrease Y
+        newY++;
+    }else if (direction == KEY_LEFT) { //moving left decrease X
+        newX--;
+    }else if (direction == KEY_RIGHT) { //moving right increase X
+        newX++;
+    }
+    if (newX < 1 || newX > WIDTH || newY < 1 || newY > HEIGHT) {//check if snake has hit wall
+        gameOver = 1; //if snake hits wall end game
+        return;
+    }
+    
+    if (eating) //increase length by one if food is eaten
+        length++;
+    
+    for (i=length - 1; i > 0; i--) //moves body parts to previous parts location
+    {
+    snakeX[i] = snakeX[i-1];
+    snakeY[i] = snakeY[i-1];
+    }
+    snakeX[0] = newX; //updates cords of snakes head
+    snakeY[0] = newY;
+    
+    if (length >= WIN_LENGTH) //check if snake reached winning length
+    {
+    win = 1; //marks game as win
+    gameOver=1; //stops game
+    }
+    else if (eating) //creates new food is previous eaten
+    {
+    placeFood();
+    }
 }
-}
-
-if (eating) //increase length by one if food is eaten
-    length++;
-for (i=length - 1; i > 0; i--) //moves body parts to previous parts location
-{
-snakeX[i] = snakeX[i-1];
-snakeY[i] = snakeY[i-1];
-}
-snakeX[0] = newX; //updates cords of snakes head
-snakeY[0] = newY;
-
-if (length >= WIN_LENGTH) //check if snake reached winning length
-{
-win = 1; //marks game as win
-gameOver=1; //stops game
-}
-else if (eating) //creates new food is previous eaten
-{
-placeFood();
-}
-}
-
-
-
-
-
+//Main function Author: Connor Vassar
 int main(){
+    srand(time(NULL));  //time to generate random numbers
+    initscr(); //starts ncurses screen
+    cbreak(); //allows input
+    noecho(); //prevents pressed keys from showing on screen
+    keypad(stdscr, TRUE);
+    nodelay(stdscr, TRUE);
+    curs_set(0); //hides terminal cursor
+    setup(); // sets starting snake and food
 
-
+    while(gameOver == 0){ //runs program until game ends
+        draw(); //draws state of game
+        input(); //checks for keyboard input
+        if (gameOver == 0) { //moves snake if still running
+            moveSnake();
+        }
+        napms(SPEED); //pause game to control speed
+    }
+    draw();  // draw final state of game
+    
+    if (win == 1){
+        mvprintw(HEIGHT + 6, 0, "You Win!");
+    } else {
+        mvprint(HEIGHT + 6, 0, "Game Over!");
+    }
+    
+    mvprintw(HEIGHT + 7, 0, "Press any key to exit.");
+    nodelay(stdscr, FALSE); //make program wait for keyboard input
+    refresh(); //updates screen
+    getch(); //waits for key pressed
+    endwin(); //restores terminal
 
     return 0;
 }
