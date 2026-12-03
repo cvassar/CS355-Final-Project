@@ -104,7 +104,7 @@ void moveSnake(void) //moves snake checks collisions
         gameOver = 1; //if snake hits wall end game
         return;
     }
-    eating = (newX == foodX && newY == foodY);
+    eating = (newX == foodX && newY == foodY); //checks if snakes head reaches food
 
     for (i = 0; i < length - 1 + eating; i++)
     {
